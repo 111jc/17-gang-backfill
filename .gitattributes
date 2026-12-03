@@ -1,0 +1,4 @@
+# Preserve the byte representation recorded in the freeze and release manifest.
+* -text
+*.pdf binary
+*.gz binary

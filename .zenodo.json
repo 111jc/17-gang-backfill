@@ -1,0 +1,28 @@
+{
+  "title": "Backfilling Short GPU Jobs When Wide Jobs Need a Reservation",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "Liang, Jiacong"
+    }
+  ],
+  "description": "<p>Version 1.0.0 of the reproducibility software and the Chinese and English research report by Jiacong Liang. The artifact contains a trace-driven heterogeneous GPU scheduler, baselines, aggregate results, a Lean 4 verification project, and IEEEtran manuscript sources and PDFs.</p><p>On 28 held-out Alibaba PAI days, Guard completed 7,460 jobs and EASY completed 7,499. The tenant fairness criterion passed. The meaningful throughput gain and wide-job wait criteria did not pass. These are simulated scheduling results. Two separate single-GPU workloads were measured on a Radeon 780M.</p><p>Original software and Lean code are licensed under MIT. The manuscripts, original figures and tables use CC BY 4.0. Upstream data and restricted job-level derivatives are obtained from their original sources. This record identifies a software and reproducibility package accompanying a research report.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "GPU scheduling",
+    "backfilling",
+    "gang scheduling",
+    "trace replay"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/111jc/17-gang-backfill/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

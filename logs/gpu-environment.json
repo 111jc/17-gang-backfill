@@ -1,0 +1,16 @@
+{
+  "name": "gfx1103",
+  "vendor": "Advanced Micro Devices, Inc.",
+  "driver": "3608.0 (PAL,LC)",
+  "platform": "AMD Accelerated Parallel Processing",
+  "version": "OpenCL 2.0 AMD-APP (3608.0)",
+  "global_mem_bytes": 15283781632,
+  "pyopencl": "2026.1.5",
+  "numpy": "2.5.5",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "build_wall_s": 0.01598579999699723,
+  "warmup_steps": 32,
+  "timed_steps": 2048,
+  "objective": "linear regression SGD, mean over batch"
+}

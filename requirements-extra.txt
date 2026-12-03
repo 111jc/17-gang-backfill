@@ -1,0 +1,8 @@
+# The primary replay and statistical analysis use only the Python standard library.
+# Optional physical calibration, upstream sweep, and PDF verification, tested on Python 3.13.13.
+numpy==2.5.5
+pyopencl==2026.1.5
+pandas==3.1.2
+pyarrow==26.0.1
+pypdf==7.2.0
+fonttools==4.69.1

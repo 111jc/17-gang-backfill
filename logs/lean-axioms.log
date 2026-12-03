@@ -1,0 +1,11 @@
+'Gang.rejected' depends on axioms: [propext, Quot.sound]
+'Gang.wholeGang' depends on axioms: [propext, Quot.sound]
+'Gang.untouched' depends on axioms: [propext, Quot.sound]
+'Gang.currentOwnerPreserved' depends on axioms: [propext, Quot.sound]
+'Gang.outsideRemainsEmpty' depends on axioms: [propext, Quot.sound]
+'Gang.physicalQuota' depends on axioms: [propext]
+'Gang.predictedHandoff' depends on axioms: [propext, Quot.sound]
+'Gang.earliestFilter' does not depend on any axioms
+'Gang.discountCover' depends on axioms: [propext, Quot.sound]
+'Gang.discountSublist' depends on axioms: [propext, Quot.sound]
+'Gang.capacityCertificate' depends on axioms: [propext, Quot.sound]

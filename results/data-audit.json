@@ -1,0 +1,11 @@
+{
+  "split_counts": {
+    "fit": 5530,
+    "margin": 1943,
+    "dev": 1938,
+    "test": 8057
+  },
+  "disjoint_ids": 17468,
+  "training_and_margin_labels_checked": 7271,
+  "job_terminal_after_fit_cutoff": 0
+}

@@ -1,0 +1,92 @@
+\documentclass[conference]{IEEEtran}
+\newif\ifChinese\Chinesefalse
+\input{shared.tex}
+\hypersetup{pdfauthor={Jiacong Liang},pdftitle={Backfilling Short GPU Jobs When Wide Jobs Need a Reservation}}
+\begin{document}
+\title{Backfilling Short GPU Jobs When Wide Jobs Need a Reservation}
+\author{\IEEEauthorblockN{Jiacong Liang}\IEEEauthorblockA{Research report, v1.0.0}}
+\maketitle
+
+\begin{abstract}
+A wide job needs all its GPUs in one topology domain. An overrun on one GPU can delay the whole job. We test a policy that lends reserved GPUs to predicted short jobs, budgets checkpoint time, and tightens admission as a wide job ages. We replay \Jobs{} rigid Alibaba PAI jobs on \Days{} held-out days. The trace records completion times but omits training progress, so the primary outcome is completed jobs per provisioned GPU-hour. On 32 modeled GPUs the protected policy completes \GuardDone{} jobs against \EasyDone{} for the development-selected EASY baseline. The paired difference is $\RateDiff$ jobs/GPU-hour (95\% interval $[\RateLow,\RateHigh]$). The mean daily 95th percentile of wide-job wait falls from \EWait{} to \GWait{} hours, but its uncertainty exceeds the locally frozen noninferiority allowance. Tenant fairness meets its guardrail. The results support topology-aware accounting for borrowed slots and do not establish a throughput gain under both guardrails.
+\end{abstract}
+\begin{IEEEkeywords}
+GPU clusters, gang scheduling, backfilling, runtime estimation, trace replay
+\end{IEEEkeywords}
+
+\section{Introduction}
+Two free slots on each of two four-GPU servers cannot start a same-server four-GPU job. Borrowing a GPU on whichever server empties first can delay the gang. Admission depends on slot identity, reclaim time and the gang's waiting budget.
+
+Large training clusters expose both locality constraints and capacity stranded behind other resources \cite{openai,weng,spot}. We test whether protecting a waiting gang can raise throughput under fixed wait and fairness constraints. All policies share arrivals and device budgets. Checkpoint writes and reads incur separate costs, and waits are measured through queue drain even for jobs unfinished at the daily cutoff.
+
+\section{Related Work}
+EASY reserves the queue head while permitting later jobs to use gaps \cite{easy}. System-generated estimates and corrections for jobs outliving estimates have a long history \cite{tsafrir}. Kumar studies prediction intervals and fairness in HPC replay \cite{kumar}. Gavel uses effective throughput to express scheduling policies across device types \cite{gavel}. Sia selects elastic, heterogeneous configurations using predicted training goodput \cite{sia}. ATLAS distinguishes submit-time features from duration labels in the same PAI trace \cite{atlas}. SpotGPU measures the cost of reclaiming production capacity \cite{spot}. We share the predictor and include a matched recall control.
+
+Malabanan finds a substantial benefit from removing head-of-line blocking under contention and a trace-dependent benefit from prediction \cite{malabanan}. We reproduced all 114 mean completion times using the author's simulator, original 656 Lingjun jobs \cite{crux}, released forecasts, seed-0 host samples and 19 capacities. At 64 hosts strict FIFO and first-runnable backfilling take 5,994.61 and 670.76 minutes on average. At 615 hosts both take 133.75 minutes. Here we test whether same-domain recall improves completions under wait and fairness constraints.
+
+\section{Method}
+\subsection{Choosing the group and the start window}
+A request declares its GPU width $w$ and runs at fixed width in one domain. Wide means $w\ge4$. All accepted grants use distinct, currently free devices in the same domain. At a scheduling event, a feasible protected job starts immediately. If it cannot start, let $e_{d,(w)}$ be the $w$th earliest predicted slot release in domain $d$, counting idle slots as available now. The planner retains the earliest feasible start and the actual slot IDs
+\WindowEquation
+Here $d^*$ attains the minimum and $i_{d^*,k}$ is its $k$th releasing slot. Slot order breaks ties. An overrun shifts the same job's reservation. For new reservations, the oldest wide request waiting at least 1,800 seconds has priority. Otherwise the oldest request leads.
+
+The point estimate is the nearest-rank historical median for the tenant and width bucket (1, 2--3, 4--8). Groups below five completions fall back to the bucket and then the global median. Separate calibration multiplies estimates by the 80th nearest-rank percentile of actual-to-predicted time, floored at one. Buckets below 20 residuals use the pooled value. Once attained service exhausts the estimate, it doubles until the remainder is positive. Completions become visible when they occur.
+
+\subsection{Admission and recall}
+A job placed entirely outside $S$ can run to completion. For an overlapping placement, $\widehat T_{\mathrm{upper}}$ is its remaining upper estimate at the candidate device speed, rounded up to a second. The admission rule is
+\GateEquation
+A fresh launch has $c_{\mathrm{read}}=0$. A resumed job pays one read. If the protected owner is wide and has already waited 1,800 seconds, $\alpha=2$, otherwise $\alpha=1$. Disjoint placements are considered first. A borrower still running at $R-c_{\mathrm{write}}$ checkpoints its accumulated progress and releases all its slots at $R$. A later resume can use another domain. In the model the checkpointer never fails, saves all prior progress, and incurs a fixed write and read cost per GPU. Issued leases keep their deadlines even if the protected owner starts early.
+
+In a two-slot domain an incumbent is due at second 20. A two-slot head arrives at second 1. A one-slot borrower arrives at 2, predicts five seconds, and needs two seconds to write. If its true runtime is 100 seconds, it checkpoints at 18 and releases at 20. Without recall the head starts at 102. In a separate test the incumbent lasts 100 seconds against an estimate of ten. Recalling the borrower leaves the incumbent in place. An unconditional wide-job start bound would need stronger assumptions.
+
+\subsection{Comparators and correctness}
+Strict FCFS blocks on the head. FirstFit scans for the earliest runnable request and PredSJF scans by predicted duration. EASY protects the head with the common point predictor and topology, without evicting an overrun. LeaseEASY adds the same recall and transfer costs as the proposed policy, called Guard. NoMargin removes the multiplier, NoAge removes the priority and half-window rules, and NoTopology builds its reservation from pooled releases while actual placement remains same-domain. OracleEASY sees true service times. Its ordering remains heuristic.
+
+The rigid Gavel-R prioritizes the tenant with least attained width-weighted service, favors faster devices, and charges a nominal 60-second round during dispatch. Its fractional optimizer is omitted. Sia-R visits domains in order and uses exact width-constrained knapsack to maximize marginal $-1/r$ utility at normalized rate $r$ and idle rate $1/4$. Resizing, batch adaptation and the global solver are omitted. All competitors share placement feasibility, speed profiles and public fields. OracleEASY alone sees true service.
+
+Lean 4.19.0 checks atomic grants, preservation of existing owners, the physical slot quota, admission with bounded duration, and a clairvoyant count certificate. For the latter, exclude jobs unable to finish even if started immediately on their fastest device. Sort the remaining minimum GPU-second costs and take the longest prefix within the day's budget. Every feasible completion set fits that budget. The first excluded cost supplies a count certificate, checked on every primary policy-day. The Lean ledger and admission gate agree with the Python operations on 1,536 and 2,592 finite cases, respectively.
+
+\section{Experimental Setup}
+\subsection{Trace, temporal split and machine model}
+We join the publisher-verified PAI v2020 job and task tables on anonymized job name \cite{trace,weng}. Job start denotes submission, task start and end define reference service. The cohort retains successful jobs with one unambiguous task, valid timestamps and integer per-instance GPU requests totaling 1--8. The source trace mixes training and inference. Selected jobs have no workload labels here. Job IDs determine a reproducible one-in-16 sample after relative day 14. Days $[0,14)$ fit point estimates on unthinned history and days $[14,21)$ calibrate margins. Only outcomes finished by each cutoff are used, giving 5,344 fitting and 1,927 calibration observations. Days $[21,28)$ supply 1,938 development jobs. Days $[28,56)$ supply \Jobs{} test jobs, including \Wide{} wide jobs and \Tenants{} distinct submitters. Selection conditions on successful service. Future status, assigned GPU type, task start and end are hidden from online policies.
+
+Each trace day starts empty and replays its original intraday arrivals. We give the replay scheduler a declared width equal to the recorded instance count times planned GPUs per instance. The submission manifest is unavailable, so the equality is a workload assumption. Four eight-slot domains alternate two synthetic device types. A fixed hash of the submitter specifies its preferred type. Service advances four integer units per second there and three elsewhere. A job with trace service $s$ requires $4s$ units. The observed duration serves as the fastest-device reference. Counterfactual speeds and checkpoint costs are modeled. We vary capacity (16/32/64 GPUs), domain size, type-speed ratio, transfer cost (0/30/120 seconds per read or write) and systematic forecast scaling ($0.5/1/2$). Physical placement constraints apply in all arms.
+
+\PolicyTable
+\subsection{Endpoints, budget and uncertainty}
+Let $H=86{,}400$ seconds and $N$ be provisioned GPUs. $C_d(H)$ counts completions on day $d$ by the cutoff, including a job finishing exactly at $H$. For each of $U_d$ active tenants, $f_{ud}$ is its fraction of offered jobs completed by $H$. We use
+\MetricEquation
+Jain's index is defined as zero if no tenant completes a job. Primary throughput counts jobs of different sizes equally. The trace contains no per-job steps, tokens or achieved training quality. Occupied GPU time includes transfer time. Fragmentation is the fraction of capacity-time sitting idle while the oldest waiting wide job fits the aggregate free count but no single domain. First wait runs from submit to first grant. Total queue time also includes waits after recall. Job completion time (JCT) includes service. After hour 24 we admit no new jobs and drain all outstanding requests for latency statistics.
+
+All policies receive the same seven development days at three capacities and one fixed configuration per policy. EASY had the highest development throughput among peers passing both mean guardrails, 0.3372 jobs/GPU-hour. We froze the comparator, input hashes, thresholds and stopping rule locally before evaluating the test blocks. We test the \emph{mean of daily guardrail differences} against EASY. Daily limits are $1.10$ times its wide p95 plus 60 seconds and a Jain drop of 0.02. Success requires the lower 95\% endpoint of throughput gain to reach 0.005 jobs/GPU-hour, the upper endpoint of excess wait to be nonpositive, and the lower endpoint of fairness above the floor to be nonnegative. We resample 28 paired days 5,000 times with fixed seed 17017 and check three-day circular blocks for serial dependence. Execution order is shuffled within each day. The primary denominator is \DeviceHours{} simulated GPU-hours per policy.
+
+\section{Results and Discussion}
+\PairedTable
+\subsection{Throughput, wait and fairness}
+Table~\ref{tab:policy} shows all policies and the number still unfinished at the cutoff. Guard yields \GRate{} against \ERate{} jobs/GPU-hour for EASY, a $\GainRel\%$ relative change. The gain interval in Table~\ref{tab:paired} includes zero and lies below the minimum meaningful gain at its upper endpoint. Wide-job p95 falls by 0.47 hours on average. Four to 22 wide jobs arrive per day, so many daily tail estimates are close to a daily maximum. Excess wait above the frozen allowance has an upper endpoint of \WaitSlackHigh{} hours. The fairness floor clears zero by \FairSlackLow{}. Three-day blocks give throughput interval $[\BlockRateLow,\BlockRateHigh]$ and excess-wait upper endpoint \BlockWaitSlackHigh{} hours, leaving the decision unchanged. By point estimates on the test set, the fastest guardrail-eligible peer is PredSJF at \postRate{}. Against it Guard loses 0.0053 jobs/GPU-hour (95\% interval $[-0.0125,-0.0003]$). This comparison and the sensitivity intervals are exploratory, without multiplicity adjustment.
+
+The upper predictor covers \Coverage\% of all held-out durations and \WideCoverage\% of wide durations, below the nominal 80\% calibration quantile. Median and mean absolute point errors are \AllMedAE{} and \AllMAE{} minutes. The optimistic relaxed bound is \Bound{} completions, or \BoundRate{} jobs/GPU-hour. OracleEASY can leave usable capacity idle for its head and can therefore complete fewer jobs by the relative-day cutoff than an imperfect predictor.
+
+\subsection{Which protection changes the schedule?}
+Guard admits \guardFills{} overlapping fills and makes \guardReclaims{} recalls through drain. LeaseEASY makes \leaseReclaims{} recalls. Their total transfer charges inside the measurement horizon are \guardOverhead{} and \leaseOverhead{} GPU-hours. Removing only the margin produces \noMarginReclaims{} recalls and a wide-tail point estimate of \noMarginTail{} hours. Removing age protection raises throughput to \noAgeRate{} and the tail to \noAgeTail{} hours. Pooling the reservation raises stranded capacity from \guardFrag\% to \noTopoFrag\%. These controls separate timing costs from infeasible reservations.
+
+\SensitivityFigure
+Figure~\ref{fig:sweep} shows the largest tradeoff at 16 GPUs. Guard gives up 0.0358 jobs/GPU-hour (95\% interval $[-0.0632,-0.0123]$) for a 4.66-hour reduction in wide wait, and its fairness change of $-0.0278$ exceeds the permitted loss in magnitude. At 64 GPUs Guard makes no overlapping admissions and matches EASY. The throughput difference changes sign in some cost and speed scenarios, but no lower interval endpoint reaches the frozen gain. These comparisons favor tracking slot identity. Uniform tightening across loads has little support.
+
+\subsection{Measured cost and validation}
+CPU replay ran on an AZW SER8 with a Ryzen 7 8845HS, Windows 11 build 26200 and CPython 3.13.13. The 336 primary policy-days took \PrimaryWall{} wall seconds including log writing. The timed dispatch routine averaged \guardDispatch{} microseconds for Guard and \easyDispatch{} for EASY. Independent reconstruction of 97,320 allocation intervals checked ownership, widths, per-job progress, waiting, capacity and the relaxed bound across 96,684 job-policy outcomes.
+
+We measured FP32 linear-regression SGD on a Radeon 780M using OpenCL. The two $(\text{batch},\text{features},\text{outputs})$ shapes were $(64,128,64)$ and $(128,512,128)$. Across three interleaved input seeds, median throughputs were \SmallSpeed{} and \LargeSpeed{} thousand examples/s, with ranges \SmallMin--\SmallMax{} and \LargeMin--\LargeMax{}. Each trial checked its first update against the CPU, warmed up for 32 steps, then timed 2,048 steps with synchronization at both boundaries. These are local per-card rates. Cluster size, topology, device speed ratios and recall costs in the replay remain modeled.
+
+\section{Limitations}
+Day resets omit carry-in work. Cohort filtering excludes multi-role jobs and fractional allocations. Successful-job selection omits production failures, and equal completion credit can reward short jobs that do little training work. A Jain index across completion fractions can hide one tenant's poor service. Operating-day dependence and sparse wide jobs limit tail precision. Gang atomicity assumes a serialized ledger. The handoff theorem assumes actual remaining service does not exceed the bound used at admission. Recall under an overrun relies on the modeled checkpointer. The proof does not cover distributed races, checkpoint failure, or unbounded arrivals. An underestimated incumbent can postpone a reservation arbitrarily. Sustained cluster goodput and job-quality preservation require per-step progress, durable checkpoints and contention measurements on real devices. A follow-up two-policy crossover on 32 GPUs, three paired runs and two hours per arm would cost 384 GPU-hours before calibration. Its results remain open.
+
+\section{Conclusion}
+Slot-specific time budgets and checkpoint deadlines let short jobs borrow reserved GPUs. Domain-aware reservations strand fewer slots than pooling in this replay. The wait point estimate improves over EASY, but the interval and completion loss leave joint benefit unsupported. An incumbent overrun can still delay the gang.
+
+\section*{Authorship and availability}
+Jiacong Liang specified the question and verification requirements and authorized publication. OpenAI Codex assisted with implementation, Lean formalization, experiments, analysis, translation, and manuscript preparation and review. Both editions, CC BY 4.0 papers and figures, and MIT code and proofs are available at \url{https://github.com/111jc/17-gang-backfill}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

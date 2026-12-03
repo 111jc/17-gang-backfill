@@ -1,0 +1,17 @@
+{
+  "dev-large-jobs.csv.gz": "9d99ed864a008ee78a2268eb4e22e76919c155dda5ec39e3438bc1057d48a090",
+  "dev-main-jobs.csv.gz": "68ac532940c39427bde1d4503847b08a6dda17e00255ca0fb39dc85102db4280",
+  "dev-main-segments.csv.gz": "5c5e8d76c422dd1b2ee0c3b6fdca50c8be16c7c504c9ec3898c15ee170629cd8",
+  "dev-small-jobs.csv.gz": "68830e06d23aa38b4e99828fb89e47dde0404cffc9efd12ec4ef5bb8fba744c0",
+  "test-compact-jobs.csv.gz": "03c86497f78a79d6c8cf0cce9c627340623a379324253e5adaf7d0291a2b70a3",
+  "test-costly_recall-jobs.csv.gz": "a0c52236ff81be92ab525542890bad9051af0c22c118c889d5dee71b12c4b95f",
+  "test-double_gap-jobs.csv.gz": "5365b3fe018f4ba148626516fb9acb745cff5bb9b6f92eae706931734986faee",
+  "test-equal_speed-jobs.csv.gz": "6e4ac9648c9e55c4e19be55dfaf0b691ac4d2f6862afe3f129412f51d6b28cb7",
+  "test-free_recall-jobs.csv.gz": "9bde7538c9505fb43c13713a52408b229dcf6a4fc3bba27a39d286ce7ca2bcce",
+  "test-large-jobs.csv.gz": "a0fc1f94eaecfa539184a5ba662012e6f113c3e0848cb5342e3dd9bef82e3f3a",
+  "test-main-jobs.csv.gz": "4fbc413adde9cffa52b4bdcbc9194af3a206dddd4daf7e2e48f3612241e00fe7",
+  "test-main-segments.csv.gz": "fb66483ce4156d815e3555035480b489740902aeb17ece1bd5b885c4417db914",
+  "test-overestimate-jobs.csv.gz": "ae854ca935d2a9f494330037c4c4ca6ccce3d2cea1ae3414231b5625a52af6a2",
+  "test-small-jobs.csv.gz": "8042a53ce485b419adeea317edb6d22aa8b759471298bcdbfa087a6ec7421636",
+  "test-underestimate-jobs.csv.gz": "2cc60dd331cbd46e8a0749346bf57e04c3ef1b49b79afb47a192df181c4d1b52"
+}

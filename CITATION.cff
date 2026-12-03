@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+title: "Backfilling Short GPU Jobs When Wide Jobs Need a Reservation"
+message: "Cite this version of the software and bilingual research report. Original software and proofs use MIT. The manuscripts and original figures use CC BY 4.0."
+authors:
+  - family-names: Liang
+    given-names: Jiacong
+version: 1.0.0
+date-released: 2026-12-03
+repository-code: "https://github.com/111jc/17-gang-backfill"
+url: "https://github.com/111jc/17-gang-backfill/releases/tag/v1.0.0"
+license: MIT
+keywords:
+  - GPU scheduling
+  - backfilling
+  - gang scheduling
+  - trace replay
+abstract: "Reproducibility software with Chinese and English research reports. On 28 held-out Alibaba PAI trace days, the tested reservation policy satisfies the tenant fairness criterion. Its completed-job throughput and wide-job wait do not clear the prespecified joint decision rule."

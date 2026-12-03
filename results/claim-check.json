@@ -1,0 +1,87 @@
+{
+  "days": 28,
+  "policies": 12,
+  "physical_gpus_modeled": 32,
+  "simulated_gpu_hours_per_policy": 21504,
+  "offered": 8057,
+  "wide": 353,
+  "tenants": 395,
+  "verified_policy_days": 336,
+  "unchanged_public_forecasts_and_outcomes": true,
+  "by_cutoff": {
+    "EASY": 7499,
+    "FCFS": 6712,
+    "FirstFit": 7528,
+    "Gavel-R": 7569,
+    "Guard": 7460,
+    "LeaseEASY": 7452,
+    "NoAge": 7509,
+    "NoMargin": 7443,
+    "NoTopology": 7273,
+    "OracleEASY": 7441,
+    "PredSJF": 7575,
+    "Sia-R": 7554
+  },
+  "relative_to_easy_percent": -0.52006934,
+  "paired_intervals": {
+    "1": {
+      "throughput": [
+        -0.0018136161,
+        -0.0080915179,
+        0.0028831845
+      ],
+      "wide_p95_s": [
+        -1701.2142857143,
+        -7942.5714285714,
+        4036.1785714286
+      ],
+      "jain": [
+        -0.0046358144,
+        -0.014266736,
+        0.0016869422
+      ],
+      "wait_guard_s": [
+        -4983.8428571429,
+        -11851.3928571429,
+        1001.1535714286
+      ],
+      "fair_guard": [
+        0.0153641856,
+        0.005733264,
+        0.0216869422
+      ]
+    },
+    "3": {
+      "throughput": [
+        -0.0018136161,
+        -0.0080915179,
+        0.0031156994
+      ],
+      "wide_p95_s": [
+        -1701.2142857143,
+        -8052.7142857143,
+        4337.6071428571
+      ],
+      "jain": [
+        -0.0046358144,
+        -0.0136651633,
+        0.0019620132
+      ],
+      "wait_guard_s": [
+        -4983.8428571429,
+        -12035.5607142857,
+        1454.9857142857
+      ],
+      "fair_guard": [
+        0.0153641856,
+        0.0063348367,
+        0.0219620132
+      ]
+    }
+  },
+  "criteria": {
+    "meaningful_gain_pass": false,
+    "wait_pass": false,
+    "fair_pass": true
+  }
+}

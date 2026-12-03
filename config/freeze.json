@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-02T11:43:38.101544+00:00",
+  "selected": "EASY",
+  "development": [
+    {
+      "policy": "FCFS",
+      "throughput": 0.26804315476190477,
+      "wide_p95_s": 44417.57142857143,
+      "jain": 0.7842900295156489,
+      "eligible": false
+    },
+    {
+      "policy": "FirstFit",
+      "throughput": 0.33686755952380953,
+      "wide_p95_s": 63057.0,
+      "jain": 0.9179977550216178,
+      "eligible": true
+    },
+    {
+      "policy": "PredSJF",
+      "throughput": 0.33351934523809523,
+      "wide_p95_s": 59628.42857142857,
+      "jain": 0.9160505287555596,
+      "eligible": true
+    },
+    {
+      "policy": "EASY",
+      "throughput": 0.3372395833333333,
+      "wide_p95_s": 64061.57142857143,
+      "jain": 0.918477511533865,
+      "eligible": true
+    },
+    {
+      "policy": "LeaseEASY",
+      "throughput": 0.3353794642857143,
+      "wide_p95_s": 66258.0,
+      "jain": 0.9092789551706392,
+      "eligible": true
+    },
+    {
+      "policy": "Gavel-R",
+      "throughput": 0.3322172619047619,
+      "wide_p95_s": 72728.57142857143,
+      "jain": 0.9128112547909352,
+      "eligible": false
+    },
+    {
+      "policy": "Sia-R",
+      "throughput": 0.3327752976190476,
+      "wide_p95_s": 83471.28571428571,
+      "jain": 0.9055751534300743,
+      "eligible": false
+    }
+  ],
+  "dev_sha": "b1ad0875c4fd62ba52780edd52688b72700402f730bb5d673378a805e3bd5e36",
+  "input_sha": {
+    "scripts/model.py": "b4579f17940a1ab0d07b270eb457425fc5d1eab9e0c997d8d69d585b883eea10",
+    "scripts/scheduler.py": "259b590488b1540cc52288990cc692876da7035718f1f9f2b81afa55a8f59b2d",
+    "scripts/replay.py": "a1f6f249b8292087d64250afeb579d179fd77c7995753da296159ad811ca19b1",
+    "scripts/experiment.py": "4e6fa74cb90e178f974c50cae17596fe8fd044daba59928f20990c064989997a",
+    "scripts/prepare.py": "b165a375cf7d1cdd03a974681c613e2c194cf4c9d5073d5b895b782ef39bd09d",
+    "config/design.json": "1aabaa833928831c25e00e0dc92701d2248cc86824f0837958f5791c9faedaca",
+    "config/predictor.json": "8b45b8e9b71bc72178c46571edd2d88e26aa3a56cb1ae56576a0f41f48266403",
+    "data/derived/fit.csv.gz": "aa4dad70846787487e01ab8afa64d845e4e836cf152e2d38b8876959b80aa7f3",
+    "data/derived/margin.csv.gz": "ce46a14c9eee75f65a9fb8de8c7f9885890a0efe94fd193f2a1dabf7a62663c5",
+    "data/derived/dev.csv.gz": "196bb802be2e191b02c2457144442d366351545a0f8765e0e3cc41e9e9ab4c45",
+    "data/derived/test.csv.gz": "26a0290c16b613712f490771516bf6e8b2d616fa193a2713583a55073a99169d"
+  }
+}

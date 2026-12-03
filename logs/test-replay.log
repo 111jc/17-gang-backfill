@@ -1,0 +1,10 @@
+test-main 336 policy-days 4.653 wall s
+test-small 140 policy-days 4.327 wall s
+test-large 140 policy-days 1.998 wall s
+test-compact 140 policy-days 1.986 wall s
+test-equal_speed 140 policy-days 1.957 wall s
+test-double_gap 140 policy-days 2.399 wall s
+test-free_recall 140 policy-days 2.172 wall s
+test-costly_recall 140 policy-days 2.231 wall s
+test-underestimate 140 policy-days 2.181 wall s
+test-overestimate 140 policy-days 2.221 wall s

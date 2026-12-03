@@ -1,0 +1,14 @@
+test_age_prefers_already_waiting_wide (test_replay.AllocationTests.test_age_prefers_already_waiting_wide) ... ok
+test_all_policies_tiny_ground_truth_and_past_visibility (test_replay.AllocationTests.test_all_policies_tiny_ground_truth_and_past_visibility) ... ok
+test_clipped_checkpoint_and_overshoot (test_replay.AllocationTests.test_clipped_checkpoint_and_overshoot) ... ok
+test_gate_exhaustive (test_replay.AllocationTests.test_gate_exhaustive) ... ok
+test_infeasible_and_fragmented_pooled_reservation (test_replay.AllocationTests.test_infeasible_and_fragmented_pooled_reservation) ... ok
+test_ledger_refuses_partial_or_invalid_allocations (test_replay.AllocationTests.test_ledger_refuses_partial_or_invalid_allocations) ... ok
+test_overrun_of_original_incumbent_moves_window (test_replay.AllocationTests.test_overrun_of_original_incumbent_moves_window) ... ok
+test_quota_bound_and_batch_by_enumeration (test_replay.AllocationTests.test_quota_bound_and_batch_by_enumeration) ... ok
+test_window_vs_exhaustive_real_subsets (test_replay.AllocationTests.test_window_vs_exhaustive_real_subsets) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.196s
+
+OK

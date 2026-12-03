@@ -1,0 +1,56 @@
+{
+  "source_commit": "3858992ca41bf92082e6d6522ddf0bebd14e838b",
+  "raw_csv_sha256": {
+    "job": "379ecb3becaba347f44a53bf7eb53e54b185221b2a0338a3f828828d269ba96c",
+    "task": "6954802b457305f8a9e480ef97c40060baee59649fd3adc62c5a1e048aa058de"
+  },
+  "modulus_after_day_14": 16,
+  "counts": {
+    "all_job_rows": 1055501,
+    "sampled_job_rows": 84610,
+    "all_task_rows": 1261050,
+    "exclude_unsuccessful": 20290,
+    "exclude_footprint": 23504,
+    "exclude_calendar": 6415,
+    "exclude_ambiguous_or_missing": 15899,
+    "exclude_invalid_fields": 1034
+  },
+  "splits": {
+    "fit": {
+      "days": [
+        0,
+        14
+      ],
+      "jobs": 5530,
+      "wide": 242,
+      "sha256": "aa4dad70846787487e01ab8afa64d845e4e836cf152e2d38b8876959b80aa7f3"
+    },
+    "margin": {
+      "days": [
+        14,
+        21
+      ],
+      "jobs": 1943,
+      "wide": 75,
+      "sha256": "ce46a14c9eee75f65a9fb8de8c7f9885890a0efe94fd193f2a1dabf7a62663c5"
+    },
+    "dev": {
+      "days": [
+        21,
+        28
+      ],
+      "jobs": 1938,
+      "wide": 82,
+      "sha256": "196bb802be2e191b02c2457144442d366351545a0f8765e0e3cc41e9e9ab4c45"
+    },
+    "test": {
+      "days": [
+        28,
+        56
+      ],
+      "jobs": 8057,
+      "wide": 353,
+      "sha256": "26a0290c16b613712f490771516bf6e8b2d616fa193a2713583a55073a99169d"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+\usepackage{amsmath,booktabs,xcolor,iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\ifChinese
+  \usepackage{xeCJK}
+  \IfFontExistsTF{SimSun}{
+    \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]{SimSun}
+    \setCJKsansfont{SimHei}
+  }{\setCJKmainfont[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]{FandolSong-Regular}}
+  \renewcommand{\abstractname}{摘要}
+  \renewcommand{\IEEEkeywordsname}{关键词}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\figurename}{图}
+\fi
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lang}[2]{\ifChinese#2\else#1\fi}
+\input{numbers.tex}
+\input{policy-rows.tex}
+\newcommand{\WindowEquation}{
+\begin{equation}
+ R=\min_{d\colon |d|\ge w}e_{d,(w)},\qquad
+ S=\{i_{d^*,1},\ldots,i_{d^*,w}\}.
+ \label{eq:window}
+\end{equation}}
+\newcommand{\GateEquation}{
+\begin{equation}
+ t+\alpha\bigl(c_{\mathrm{read}}+\widehat T_{\mathrm{upper}}\bigr)+c_{\mathrm{write}}\le R .
+ \label{eq:gate}
+\end{equation}}
+\newcommand{\MetricEquation}{
+\begin{equation}
+ T_d=\frac{C_d(H)}{NH/3600},\qquad
+ J_d=\frac{\bigl(\sum_{u=1}^{U_d} f_{ud}\bigr)^2}{U_d\sum_{u=1}^{U_d} f_{ud}^2}.
+ \label{eq:metrics}
+\end{equation}}
+\newcommand{\PolicyTable}{
+\begin{table*}[t]
+\centering
+\caption{\lang{Daily means on identical 32-GPU test blocks. Queue and JCT include the drain. Unfinished jobs, occupancy and stranded capacity are measured at or before hour 24.}{同一批 32 卡测试日的日均结果。排队与完成时间计入排空阶段，未完成数、占用与碎片以第 24 小时为截止。}}
+\label{tab:policy}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\lang{Policy}{策略} & \lang{Jobs/GPU-h}{作业/卡时} & \lang{Wide p95 (h)}{宽作业 p95 (h)} &
+\lang{Jain}{公平指数} & \lang{Queue (h)}{排队 (h)} & \lang{JCT (h)}{完成 (h)} &
+\lang{Unfinished/day}{未完成/日} & \lang{Occupied (\%)}{占用 (\%)} & \lang{Stranded (\%)}{碎片 (\%)}\\
+\midrule
+\PolicyRows
+\bottomrule
+\end{tabular*}
+\end{table*}}
+\newcommand{\PairedTable}{
+\begin{table}[t]
+\centering
+\caption{\lang{Paired differences, Guard minus EASY. Intervals use the same 28 test days.}{Guard 减 EASY 的配对差，区间使用同一组 28 个测试日。}}
+\label{tab:paired}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\lang{Metric}{指标} & \lang{Difference}{差值} & \lang{95\% interval}{95\% 区间}\\
+\midrule
+\lang{Jobs/GPU-h}{作业/卡时} & $\RateDiff$ & $[\RateLow,\RateHigh]$\\
+\lang{Wide p95 (h)}{宽作业 p95 (h)} & $\WaitDiff$ & $[\WaitLow,\WaitHigh]$\\
+\lang{Jain index}{租户公平指数} & $\JainDiff$ & $[\JainLow,\JainHigh]$\\
+\lang{Wait minus allowance (h)}{等待超出容限 (h)} & $\WaitSlackDiff$ & $[\WaitSlackLow,\WaitSlackHigh]$\\
+\lang{Fairness above floor}{公平高于下限} & $\FairSlackDiff$ & $[\FairSlackLow,\FairSlackHigh]$\\
+\bottomrule
+\end{tabular}
+\end{table}}
+\newcommand{\CaseA}{\lang{Primary, 32 GPUs}{主设置，32 卡}}
+\newcommand{\CaseB}{\lang{16 GPUs}{16 卡}}
+\newcommand{\CaseC}{\lang{64 GPUs}{64 卡}}
+\newcommand{\CaseD}{\lang{Two 16-slot domains}{两个 16 卡域}}
+\newcommand{\CaseE}{\lang{Equal speeds}{两类等速}}
+\newcommand{\CaseF}{\lang{2:1 speed ratio}{速比为二比一}}
+\newcommand{\CaseG}{\lang{No recall cost}{回收开销为零}}
+\newcommand{\CaseH}{\lang{120 s per transfer}{每次读写 120 秒}}
+\newcommand{\CaseI}{\lang{Half estimates}{估计时长减半}}
+\newcommand{\CaseJ}{\lang{Double estimates}{估计时长加倍}}
+\newcommand{\SensitivityFigure}{
+\begin{figure}[t]
+\centering
+\input{sensitivity-figure.tex}
+\caption{\lang{Change in completed jobs per 1,000 GPU-hours, Guard minus EASY. Bars show paired 95\% intervals. The dotted line at $+5$ marks the minimum meaningful gain. Each row changes one primary setting.}{每千卡时完成数之差（Guard 减 EASY）。横线是按日配对的 95\% 区间，虚线标出最低有意义增益 $+5$。各行仅改动一项主设置。}}
+\label{fig:sweep}
+\end{figure}}

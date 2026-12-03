@@ -1,0 +1,16 @@
+{
+  "author_commit": "70b28a5dde7c136599d00b1565e5bde72bf5a878",
+  "trace_commit": "2ad3fd1e2fd16222cc018827fb84f3a3ff220bb9",
+  "csv_sha256": {
+    "job": "803191f9d7aab8a03edfe0b58518ae4d6fa1707628cc1dd609ad115e2059ec54",
+    "worker": "8e2ebefb1dee7cde01792e0c28c392fe35e340e13c079ce70462e81abc3d8fc0",
+    "topo": "95b67f62c4ecb25fd1be816a96c5b10808c4604a83effd4a79d13461a05a3af6"
+  },
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "pyarrow": "26.0.1",
+  "cases": 114,
+  "jobs": 656,
+  "max_abs_jct_difference_min": 0.0
+}

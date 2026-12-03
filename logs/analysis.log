@@ -1,0 +1,2 @@
+Frozen peer EASY test-eligible leader PredSJF offered 8057 CI {'scenario': 'main', 'method': 'Guard', 'peer': 'EASY', 'block_days': 1, 'metric': 'throughput', 'delta': -0.0018136160714285715, 'lo95': -0.008091517857142854, 'hi95': 0.0028831845238095227}
+Confidence gates: False True False

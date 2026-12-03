@@ -1,0 +1,18 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+ℹ [2/7] Built Gang
+info: .\.\.\.\Gang.lean:102:0: 'Gang.rejected' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:103:0: 'Gang.wholeGang' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:104:0: 'Gang.untouched' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:105:0: 'Gang.currentOwnerPreserved' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:106:0: 'Gang.outsideRemainsEmpty' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:107:0: 'Gang.physicalQuota' depends on axioms: [propext]
+info: .\.\.\.\Gang.lean:108:0: 'Gang.predictedHandoff' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:109:0: 'Gang.earliestFilter' does not depend on any axioms
+info: .\.\.\.\Gang.lean:110:0: 'Gang.discountCover' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:111:0: 'Gang.discountSublist' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Gang.lean:112:0: 'Gang.capacityCertificate' depends on axioms: [propext, Quot.sound]
+✔ [4/7] Built Gang:c.o
+✔ [5/7] Built Differential
+✔ [6/7] Built Differential:c.o
+✔ [7/7] Built differential
+Build completed successfully.

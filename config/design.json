@@ -1,0 +1,68 @@
+{
+  "primary": {
+    "domains": 4,
+    "size": 8,
+    "slow": 3,
+    "cost": 30,
+    "age": 1800,
+    "estimate_scale": 1
+  },
+  "sensitivities": {
+    "small": {
+      "domains": 2
+    },
+    "large": {
+      "domains": 8
+    },
+    "compact": {
+      "domains": 2,
+      "size": 16
+    },
+    "equal_speed": {
+      "slow": 4
+    },
+    "double_gap": {
+      "slow": 2
+    },
+    "free_recall": {
+      "cost": 0
+    },
+    "costly_recall": {
+      "cost": 120
+    },
+    "underestimate": {
+      "estimate_scale": 0.5
+    },
+    "overestimate": {
+      "estimate_scale": 2
+    }
+  },
+  "day_horizon_s": 86400,
+  "wide_min": 4,
+  "bootstrap_seed": 17017,
+  "bootstrap_reps": 5000,
+  "paired_days": true,
+  "min_throughput_delta": 0.005,
+  "wait_rel": 0.1,
+  "wait_slack_s": 60,
+  "jain_slack": 0.02,
+  "primary_peers": [
+    "FCFS",
+    "FirstFit",
+    "PredSJF",
+    "EASY",
+    "LeaseEASY",
+    "Gavel-R",
+    "Sia-R"
+  ],
+  "selection": "Highest mean development throughput among peers satisfying the two mean EASY-relative guardrails. Ties follow primary_peers order. Confirm on held-out days using paired 95% intervals; also report strongest test-eligible peer descriptively.",
+  "sensitivity_policies": [
+    "EASY",
+    "LeaseEASY",
+    "FirstFit",
+    "PredSJF",
+    "Guard",
+    "selected"
+  ],
+  "stopping": "All policies on the same seven developer days, then all 28 fixed test days, no early stopping or retuning. Daily midnight reset, observe to day end, then drain for latency. Descriptive three-day moving-block sensitivity."
+}

@@ -1,0 +1,23 @@
+{
+  "full": true,
+  "daily_rows_identical": 1848,
+  "available_raw_ledgers_identical": 15,
+  "scientific_summaries_identical": true,
+  "wall_seconds": {
+    "prepare": 44.99684069999785,
+    "data-audit": 16.034233700003824,
+    "tests": 7.656385499998578,
+    "dev": 41.048370499993325,
+    "freeze": 1.7716783999931067,
+    "test-replay": 154.1422229000018,
+    "audit": 26.497581899995566,
+    "environment-cost": 8.067835699999705,
+    "formal-check": 33.02547649999906,
+    "gpu-profile": 22.60540879999462,
+    "prior-sweep": 296.25584349999554,
+    "analysis": 23.830265399999917,
+    "claim-check": 11.10209099999338,
+    "paper-build": 139.3942662000045,
+    "paper-check": 27.16715710000426
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "primary_comparator": "EASY",
+  "posthoc_comparator": "PredSJF",
+  "offered": 8057,
+  "wide": 353,
+  "held_out_days": 28,
+  "capacity_gpu_hours": 21504,
+  "unique_tenants": 395,
+  "wait_pass": false,
+  "fair_pass": true,
+  "meaningful_gain_pass": false,
+  "rate_relative_pct": -0.5200693425789993,
+  "three_day_sensitivity": {
+    "throughput": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "throughput",
+      "delta": -0.0018136160714285715,
+      "lo95": -0.008091517857142854,
+      "hi95": 0.003115699404761901
+    },
+    "wide_p95_s": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "wide_p95_s",
+      "delta": -1701.2142857142858,
+      "lo95": -8052.714285714285,
+      "hi95": 4337.607142857143
+    },
+    "jain": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "jain",
+      "delta": -0.004635814375481452,
+      "lo95": -0.01366516329260387,
+      "hi95": 0.0019620132119097244
+    },
+    "queue_s": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "queue_s",
+      "delta": 160.57671407552294,
+      "lo95": -135.3961698456827,
+      "hi95": 604.4801680052032
+    },
+    "jct_s": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "jct_s",
+      "delta": 164.5756299393279,
+      "lo95": -142.37733348047615,
+      "hi95": 629.1256781755143
+    },
+    "unfinished": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "unfinished",
+      "delta": 1.3928571428571428,
+      "lo95": -2.392857142857143,
+      "hi95": 6.178571428571429
+    },
+    "fragment": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "fragment",
+      "delta": -0.0034932519014550262,
+      "lo95": -0.013199533936838622,
+      "hi95": 0.0034493840939153436
+    },
+    "occupancy": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "occupancy",
+      "delta": -0.0021375609705687726,
+      "lo95": -0.008020174541170624,
+      "hi95": 0.002124423879794981
+    },
+    "wait_guard_s": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "wait_guard_s",
+      "delta": -4983.842857142859,
+      "lo95": -12035.560714285717,
+      "hi95": 1454.9857142857122
+    },
+    "fair_guard": {
+      "scenario": "main",
+      "method": "Guard",
+      "peer": "EASY",
+      "block_days": 3,
+      "metric": "fair_guard",
+      "delta": 0.015364185624518549,
+      "lo95": 0.006334836707396131,
+      "hi95": 0.021962013211909725
+    }
+  },
+  "bound_total": 7676
+}
